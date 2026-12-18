@@ -1,0 +1,196 @@
+﻿<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Lauren Jude Ifeloju Ogonno — AI Automation Engineer</title>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('lauren-theme'); } catch (_) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page-bg: #f7f5ef;
+      --surface: #fffefa;
+      --surface-raised: #ffffff;
+      --text: #10213b;
+      --muted: #526078;
+      --accent: #9a7410;
+      --accent-bright: #c9a227;
+      --accent-soft: #f5edcf;
+      --border: #e5dfcf;
+      --shadow: 0 22px 65px rgba(16, 33, 59, .10), 0 3px 10px rgba(16, 33, 59, .05);
+      --focus: #80600a;
+      --avatar-text: #10213b;
+      --button-text: #10213b;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page-bg: #0b1a33;
+      --surface: #112442;
+      --surface-raised: #152b4c;
+      --text: #f5f2e9;
+      --muted: #b7c2d2;
+      --accent: #e0bd55;
+      --accent-bright: #c9a227;
+      --accent-soft: #273552;
+      --border: #2b3c58;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .30), 0 0 1px rgba(255,255,255,.12);
+      --focus: #f0ce68;
+      --avatar-text: #0b1a33;
+      --button-text: #0b1a33;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page-bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: var(--page-bg);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a, button, .project-card { transition: transform 200ms ease, opacity 200ms ease; }
+    a:focus-visible, button:focus-visible, .project-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .page-shell { width: min(100% - 32px, 1040px); margin: 0 auto; padding: 36px 0 24px; }
+    .brandline { display: flex; align-items: center; gap: 10px; margin: 0 0 20px 4px; color: var(--muted); font-size: .75rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .brandline::before { content: ""; width: 24px; height: 2px; background: var(--accent); }
+    .card { position: relative; overflow: hidden; padding: 30px 25px 28px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+    .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--accent-bright), transparent); opacity: .9; }
+    .theme-toggle { position: absolute; z-index: 1; top: 20px; right: 20px; display: grid; width: 44px; height: 44px; place-items: center; color: var(--text); border: 1px solid var(--border); border-radius: 50%; background: var(--surface-raised); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .theme-toggle svg { width: 19px; height: 19px; transition: transform 200ms ease; }
+    .theme-toggle.is-switching svg { transform: rotate(180deg); }
+    .theme-toggle .sun { display: none; }
+    [data-theme="dark"] .theme-toggle .sun { display: block; }
+    [data-theme="dark"] .theme-toggle .moon { display: none; }
+    .profile { display: flex; flex-direction: column; align-items: flex-start; max-width: 700px; }
+    .avatar { position: relative; isolation: isolate; display: grid; width: 88px; height: 88px; margin-bottom: 24px; place-items: center; border: 1px solid rgba(201,162,39,.62); border-radius: 50%; color: var(--avatar-text); background: radial-gradient(circle at 35% 28%, #f6dfa0, #c9a227 68%, #a77d12); box-shadow: 0 0 0 7px rgba(201,162,39,.10), 0 0 32px rgba(201,162,39,.24); animation: avatar-glow 4s ease-in-out infinite; font-size: 1.55rem; font-weight: 800; letter-spacing: .04em; }
+    .eyebrow { margin: 0 0 9px; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { max-width: 700px; margin: 0; padding-right: 36px; font-size: clamp(2rem, 7.8vw, 3.2rem); line-height: 1.06; letter-spacing: -.045em; overflow-wrap: anywhere; }
+    .role { margin: 14px 0 0; color: var(--muted); font-size: 1.05rem; font-weight: 600; }
+    .location { display: inline-flex; align-items: center; gap: 7px; margin: 10px 0 0; color: var(--muted); font-size: .94rem; }
+    .location svg { width: 16px; height: 16px; color: var(--accent); }
+    .tagline { max-width: 620px; margin: 24px 0 0; font-size: 1.1rem; line-height: 1.65; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .skills li { padding: 8px 13px; border: 1px solid var(--border); border-radius: 999px; color: var(--text); background: var(--surface-raised); font-size: .85rem; font-weight: 700; }
+    .skills li:first-child { border-color: rgba(201,162,39,.55); background: var(--accent-soft); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; border: 1px solid var(--accent-bright); border-radius: 10px; color: var(--button-text); background: var(--accent-bright); font-size: .92rem; font-weight: 750; text-decoration: none; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,162,39,.22); }
+    .button.secondary { color: var(--text); background: transparent; border-color: var(--border); }
+    .button.secondary:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .button svg { width: 16px; height: 16px; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes avatar-glow { 0%, 100% { opacity: 1; } 50% { opacity: .78; } }
+    .profile > * { opacity: 0; animation: rise-in 560ms ease-out forwards; }
+    .profile > :nth-child(1) { animation-delay: 60ms; }
+    .profile > :nth-child(2) { animation-delay: 120ms; }
+    .profile > :nth-child(3) { animation-delay: 180ms; }
+    .profile > :nth-child(4) { animation-delay: 240ms; }
+    .profile > :nth-child(5) { animation-delay: 300ms; }
+    .profile > :nth-child(6) { animation-delay: 360ms; }
+    .profile > :nth-child(7) { animation-delay: 420ms; }
+    .profile > :nth-child(8) { animation-delay: 480ms; }
+    .project-card.js-reveal { opacity: 0; transform: translateY(16px); }
+    .project-card.js-reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .projects { padding: 38px 0 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 2px 17px; }
+    .section-heading h2 { margin: 0; font-size: 1.42rem; letter-spacing: -.025em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .project-grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
+    .project-card { display: flex; min-height: 184px; flex-direction: column; align-items: flex-start; padding: 20px; border: 1px solid var(--border); border-radius: 16px; color: inherit; background: var(--surface); box-shadow: 0 5px 18px rgba(10,25,48,.04); text-decoration: none; }
+    .project-card:hover, .project-card:focus-visible { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
+    .project-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; }
+    .project-card h3 { margin: 0; font-size: 1.08rem; letter-spacing: -.02em; }
+    .project-mark { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 10px; color: var(--accent); background: var(--accent-soft); }
+    .project-mark svg { width: 17px; height: 17px; }
+    .project-card p { margin: 14px 0 20px; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    .project-link { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; color: var(--accent); font-size: .82rem; font-weight: 800; }
+    .project-link svg { width: 14px; height: 14px; }
+    footer { padding: 27px 0 5px; color: var(--muted); text-align: center; font-size: .77rem; line-height: 1.5; }
+    @media (min-width: 600px) { .page-shell { width: min(100% - 48px, 1040px); padding-top: 54px; } .card { padding: 42px; } .theme-toggle { top: 26px; right: 26px; } .avatar { width: 96px; height: 96px; } .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+    @media (min-width: 900px) { .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .project-card { min-height: 205px; } }
+    @media (max-width: 420px) { .page-shell { width: min(100% - 24px, 1040px); padding-top: 24px; } .card { padding: 25px 19px 22px; border-radius: 20px; } .theme-toggle { top: 15px; right: 15px; width: 40px; height: 40px; } .avatar { width: 76px; height: 76px; margin-bottom: 20px; } .section-heading { align-items: flex-start; flex-direction: column; gap: 5px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } .profile > *, .project-card.js-reveal { opacity: 1 !important; transform: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <p class="brandline">PREPARED FOR AVEFOLD · SOFTWARE ENGINEER</p>
+    <section class="card" aria-labelledby="profile-name">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="profile">
+        <div class="avatar" aria-label="Lauren's initials">LJ</div>
+        <h1 id="profile-name">Lauren Jude Ifeloju Ogonno</h1>
+        <p class="role">AI Automation Engineer and Frontend Developer</p>
+        <p class="location"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.7"/></svg>Lagos, Nigeria</p>
+        <p class="tagline">“I build AI systems that take the busywork off clinics, schools, restaurants and agencies.”</p>
+        <ul class="skills" aria-label="Skills"><li>React</li><li>Node.js</li><li>n8n</li></ul>
+        <div class="actions">
+          <a class="button" href="https://laurens-potfolio.vercel.app" target="_blank" rel="noopener noreferrer">View portfolio <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="button secondary" href="https://linkedin.com/in/lauren-jude-ifeloju-ogonno-97b90b1a2" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title">Selected builds</h2><p>Thoughtful systems, built to do real work.</p></div>
+      <div class="project-grid">
+        <a class="project-card" href="https://ledgered.vercel.app" target="_blank" rel="noopener noreferrer">
+          <div class="project-top"><h3>LedgerEd</h3><span class="project-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10H4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 19v-6h6v6M8 9h.01M12 9h.01M16 9h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+          <p>School finance platform with two person payment verification and a complete audit trail.</p><span class="project-link">Explore project <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="project-card" href="https://laurens-potfolio.vercel.app" target="_blank" rel="noopener noreferrer">
+          <div class="project-top"><h3>OrthoClinic Pro</h3><span class="project-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3v4m6-4v4M5 8h14v12H5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11v6m-3-3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+          <p>Clinic management system powered by five automated workflows.</p><span class="project-link">View in portfolio <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="project-card" href="https://laurens-potfolio.vercel.app" target="_blank" rel="noopener noreferrer">
+          <div class="project-top"><h3>LegalFlow AI</h3><span class="project-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>Law firm case management with six automated workflows.</p><span class="project-link">View in portfolio <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+    </section>
+    <footer>Built with OpenAI Codex for the AveFold Software Engineer assignment.</footer>
+  </main>
+  <script>
+    const toggle = document.querySelector('.theme-toggle');
+    function updateTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#0b1a33' : '#f7f5ef';
+    }
+    updateTheme(document.documentElement.dataset.theme);
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      toggle.classList.remove("is-switching");
+      void toggle.offsetWidth;
+      toggle.classList.add("is-switching");
+      updateTheme(next);
+      try { localStorage.setItem('lauren-theme', next); } catch (_) {}
+    });
+    const projectCards = document.querySelectorAll('.project-card');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.15 });
+      projectCards.forEach((card, index) => { card.classList.add('js-reveal'); card.style.transitionDelay = (index * 90) + 'ms'; observer.observe(card); });
+    }
+  </script>
+</body>
+</html>
+
